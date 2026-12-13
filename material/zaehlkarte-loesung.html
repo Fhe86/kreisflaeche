@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lösung Gruppenarbeit Pizza</title><meta name="robots" content="noindex, nofollow"><style>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lösung Zählkarte</title><meta name="robots" content="noindex, nofollow"><style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 :root{--fach:#2f6fb5;--tinte:#172c43;--linie:#c8d6e4;--hell:#f1f7fc;--warm:#fff5df;--lsg:#1f4fa3}
@@ -59,16 +59,27 @@ svg{display:block}
 .tk-kopf{font:700 17pt Arial;color:#173b62;margin-bottom:3mm}
 .tk p{font-size:14pt;line-height:1.5;margin:0;flex:1}
 .tk-fuss{font-size:9pt;color:#7c8fa3}
+.tks.vier .tk{height:58mm;padding:5mm 8mm}.tks.vier .tk p{font-size:13pt}
+.fa-oben{display:flex;align-items:center;gap:6mm;margin:1mm 0 2mm}.fa-bild svg{width:62mm;height:auto}
+.fa-frage{flex:1;font:700 17pt Arial;color:#173b62;border:1.4pt solid #173b62;border-radius:4mm;background:#fff5df;padding:4mm 5mm}
+.fa-frage span{display:block;font:400 11pt Verdana,Arial;color:#526a82;margin-top:1.5mm}
+.fa-check{display:grid;grid-template-columns:1fr 1fr;gap:2mm 5mm;font-size:10.5pt}
+.fa-check div{display:flex;gap:2mm;align-items:flex-start}.fa-check i{flex:0 0 4.5mm;height:4.5mm;border:1.2pt solid #435b73;border-radius:1mm;margin-top:.3mm}
+.fa-saetze{display:flex;flex-wrap:wrap;gap:2mm}.fa-saetze span{border:1pt solid #c7d9ea;background:var(--hell);border-radius:5mm;padding:1mm 3.5mm;font-size:10.5pt}
+.fa-regeln{display:grid;grid-template-columns:1.6fr 1fr;gap:4mm;margin-top:3mm}
+.fa-ja,.fa-nein{border:1.2pt solid #c7d9ea;border-radius:3mm;padding:2.5mm 3.5mm}
+.fa-ja b,.fa-nein b{font:700 11pt Arial;color:#173b62}
+.fa-icons{display:flex;justify-content:space-between;margin-top:1.5mm}
+.fa-ic{display:flex;flex-direction:column;align-items:center;font-size:8.5pt;color:#425a73}
+.fa-nein{display:flex;gap:3mm;align-items:center;border-color:#e8b3aa;background:#fdf1ee}
+.fa-nein span{display:block;font-size:10pt;margin-top:1mm}
 @media print{body{background:#fff}.seite{margin:0;box-shadow:none;break-after:page}.seite:last-child{break-after:auto}.knopf{display:none}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body class="lsg"><button class="knopf" onclick="window.print()">Als PDF herunterladen</button><section class="seite">
-<header class="kopf"><div class="name">Name: __________________________</div><div class="datum">Datum: ______________</div><div class="fach">MATHE 8</div></header><div class="titel"><p class="kicker">Kreisfläche · Lösung Gruppenarbeit</p><h1>Lösung: Wer hat mehr Pizza?</h1><p class="unter">Für die Lehrkraft. Die Zahlen der Gruppen weichen je nach Zählweise etwas ab, das ist gewollt.</p></div>
-<div class="aufg"><div class="anw"><span class="nr">1</span><span><b>Ergebnis:</b> <b>Lea</b> bekommt mehr Pizza. Viele tippen vorher auf Tim, weil 2 · 20 cm = 40 cm mehr ist als 30 cm. Aber die Fläche wächst nicht wie der Durchmesser.</span></div></div>
-<div class="aufg"><div class="anw"><span class="nr">2</span><span><b>Kästchen zählen</b> (mindestens halb belegt): Lea etwa <b>112</b> Kästchen, eine kleine etwa <b>52</b>, zwei kleine etwa <b>104</b> Kästchen.
-Ein Kästchen sind 2,5 cm · 2,5 cm = 6,25 cm² echte Pizza. Also Lea etwa 700 cm², Tim etwa 650 cm².</span></div></div>
-<div class="aufg"><div class="anw"><span class="nr">3</span><span><b>Andere Wege, die Gruppen finden:</b> nur ein Viertel zählen und mal 4 · Quadrat um die Pizza (Lea 12 · 12 = 144 Kästchen) und schätzen, wie viel davon Pizza ist ·
-die kleine Pizza zweimal ausschneiden und auf die große legen · Pizza in Stücke schneiden und zu einem Rechteck legen (das ist schon die Herleitung).</span></div></div>
-<div class="aufg"><div class="anw"><span class="nr">4</span><span><b>Mit der Formel</b> (kommt danach): Lea r = 15 cm, A = 15² · 3,14 = 706,5 cm². Tim 2 · 10² · 3,14 = 628 cm². Lea hat 78,5 cm² mehr.
+<header class="kopf"><div class="name">Name: __________________________</div><div class="datum">Datum: ______________</div><div class="fach">MATHE 8</div></header><div class="titel"><p class="kicker">Kreisfläche · Lösung Zählkarte</p><h1>Lösung: Kästchen zählen</h1><p class="unter">Für die Lehrkraft. Die Zahlen der Paare weichen je nach Zählweise etwas ab, das ist gewollt.</p></div>
+<div class="aufg"><div class="anw"><span class="nr">1</span><span><b>Zählen</b> (mindestens halb belegt): Lea etwa <b>112</b> Kästchen, eine kleine etwa <b>52</b>, zwei kleine etwa <b>104</b> Kästchen. <b>Lea</b> bekommt mehr.</span></div></div>
+<div class="aufg"><div class="anw"><span class="nr">2</span><span><b>In cm²:</b> Ein Kästchen sind 2,5 cm · 2,5 cm = 6,25 cm². Lea etwa 700 cm², Tim etwa 650 cm².</span></div></div>
+<div class="aufg"><div class="anw"><span class="nr">3</span><span><b>Mit der Formel:</b> Lea 15² · 3,14 = 706,5 cm², Tim 2 · 10² · 3,14 = 628 cm². Lea hat 78,5 cm² mehr.
 In Kästchen: Lea 6² · 3,14 = 113,04, eine kleine 4² · 3,14 = 50,24. Die Formel bestätigt das Zählen.</span></div></div>
-<div class="aufg"><div class="anw"><span class="nr">!</span><span><b>Wenn eine Gruppe Tim vorne hat:</b> meist die zweite kleine Pizza nicht verdoppelt, oder Durchmesser addiert statt Flächen verglichen. Nachfragen: „Was genau habt ihr verglichen?“</span></div></div>
+<div class="aufg"><div class="anw"><span class="nr">!</span><span><b>Typische Fehler:</b> zweite kleine Pizza nicht verdoppelt · Randkästchen alle mitgezählt (dann deutlich mehr) · Viertel gezählt, aber nicht mal 4 genommen.</span></div></div>
 </section></body></html>
