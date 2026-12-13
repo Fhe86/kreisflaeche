@@ -89,9 +89,9 @@ dialog.on-dlg::backdrop{background:rgba(29,43,36,.55)}
 <section class="karte"><h2>Hefteintrag</h2><p>Leeres Blatt zum Ausfüllen in OneNote. Lücken mit dem Stift füllen.</p>
 <div class="reihe"><button class="on-btn dunkel" type="button" data-pdf="material/hefteintrag-leer.pdf" data-name="Hefteintrag Kreisflaeche"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="20" height="24" rx="3" fill="#fff"/><path d="M7 22V10h2.4l4.6 7.6V10H16v12h-2.3L9 14.3V22z" fill="#7719aa"/><rect x="20" y="7" width="10" height="18" rx="2" fill="#fff" opacity=".7"/></svg> In OneNote einfügen</button>
 <a class="lnk" href="material/hefteintrag-leer.pdf" target="_blank" rel="noopener">PDF ansehen</a></div></section>
-<section class="karte"><h2>Forscherblatt</h2><p>Falls du am iPad statt auf Papier zählst. Nimm den Buchstaben deiner Gruppe.</p>
-<div class="reihe"><select id="fbWahl" aria-label="Forscherblatt wählen"><option value="a">Blatt A (r = 4 cm)</option><option value="b">Blatt B (r = 5 cm)</option><option value="c">Blatt C (r = 6 cm)</option><option value="d">Blatt D (r = 7 cm)</option></select>
-<button class="on-btn dunkel" type="button" id="fbOn"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="20" height="24" rx="3" fill="#fff"/><path d="M7 22V10h2.4l4.6 7.6V10H16v12h-2.3L9 14.3V22z" fill="#7719aa"/><rect x="20" y="7" width="10" height="18" rx="2" fill="#fff" opacity=".7"/></svg> In OneNote einfügen</button></div></section>
+<section class="karte"><h2>Problemkarte</h2><p>Falls eure Gruppe am iPad statt auf Papier arbeitet. In OneNote könnt ihr direkt auf die Pizzen zeichnen und zählen.</p>
+<div class="reihe"><button class="on-btn dunkel" type="button" data-pdf="material/problemkarte.pdf" data-name="Problemkarte Pizza"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="20" height="24" rx="3" fill="#fff"/><path d="M7 22V10h2.4l4.6 7.6V10H16v12h-2.3L9 14.3V22z" fill="#7719aa"/><rect x="20" y="7" width="10" height="18" rx="2" fill="#fff" opacity=".7"/></svg> In OneNote einfügen</button>
+<a class="lnk" href="material/problemkarte.pdf" target="_blank" rel="noopener">PDF ansehen</a></div></section>
 </div>
 <p class="foot">Pizza-Werkstatt zur Stunde Kreisfläche, Mathe 8. Die Seite speichert nichts.</p>
 </div>
@@ -172,7 +172,6 @@ function holen(url,name){datei=null;zustand('warte');auf();
     $('onSenden').textContent=teilbar?'An OneNote senden':'PDF herunterladen';$('onSenden').dataset.modus=teilbar?'teilen':'laden';zustand('fertig');
   }).catch(e=>{console.error(e);zustand('fehler');});}
 document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>holen(b.dataset.pdf,b.dataset.name)));
-$('fbOn').addEventListener('click',()=>{const v=$('fbWahl').value;holen('material/forscherblatt-'+v+'.pdf','Forscherblatt Kreisflaeche '+v.toUpperCase());});
 $('onSenden').addEventListener('click',function(){if(!datei)return;if(this.dataset.modus!=='teilen'){laden();return;}
   navigator.share({files:[datei],title:datei.name}).catch(e=>{if(e&&e.name==='AbortError')return;laden();});});
 $('onLaden').addEventListener('click',laden);$('onZu').addEventListener('click',zu);$('onZu2').addEventListener('click',zu);

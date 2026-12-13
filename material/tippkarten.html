@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tippkarten Pizza</title><meta name="robots" content="noindex, nofollow"><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--fach:#2f6fb5;--tinte:#172c43;--linie:#c8d6e4;--hell:#f1f7fc;--warm:#fff5df;--lsg:#1f4fa3}
+html,body{margin:0;padding:0}
+body{background:#e9eef3;color:var(--tinte);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:11.5pt;line-height:1.35}
+.seite{width:210mm;height:297mm;margin:8mm auto;background:#fff;padding:10mm 12mm 9mm;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.kopf{display:flex;align-items:center;gap:6mm;border-bottom:1pt solid var(--linie);padding-bottom:2mm;color:#425a73;font-size:10.5pt}
+.kopf .name{flex:1.6}.kopf .datum{flex:1}
+.kopf .fach{padding:1.2mm 3mm;border-radius:6mm;background:#e8f2fc;color:#245d9a;font:700 10.5pt Arial,sans-serif;white-space:nowrap}
+.titel{padding:3.5mm 0 2mm}
+.kicker{margin:0;color:var(--fach);font:700 8.5pt Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:.6mm 0 0;color:#173b62;font-family:"Arial Black",Arial,sans-serif;font-size:20pt;line-height:1.1}
+.unter{margin:1mm 0 0;color:#526a82;font-size:10.5pt}
+.aufg{border-top:1pt solid var(--linie);padding:2.5mm 0 2.5mm;break-inside:avoid}
+.anw{display:flex;gap:2.5mm;align-items:flex-start}
+.nr{flex:0 0 7mm;height:7mm;border-radius:50%;background:#e4f0fb;color:#205b91;font:700 12pt Arial;display:flex;align-items:center;justify-content:center}
+.anw b{color:#173b62}
+.inhalt{margin:2mm 0 0 9.5mm}
+.blank{display:inline-block;min-width:14mm;border-bottom:.8pt solid #435b73;height:5.5mm;vertical-align:bottom;text-align:center;color:var(--lsg);font-weight:bold}
+.blank.w{min-width:22mm}.blank.s{min-width:9mm}
+.lsg .blank{border-bottom-color:#9fb6d0}
+.hinweis{color:#7e4a12;font-size:10pt;margin:1.5mm 0 0}
+.box{border:1pt solid #c7d9ea;border-radius:3mm;background:var(--hell);padding:2.5mm 3.5mm}
+.merk{border-left:3pt solid #e6a63b;background:var(--warm);padding:2mm 3mm;font-size:10.5pt;border-radius:0 2mm 2mm 0}
+.merk b{color:#754509}
+.zweispalt{display:flex;gap:5mm;align-items:flex-start}
+.zaehl{display:flex;gap:5mm;align-items:flex-start}
+.tally{border-collapse:collapse;font-size:8.5pt}
+.tally th{font:700 8pt Arial;color:#214d76;background:#eaf3fb;padding:0 1.5mm;height:6mm;border:.6pt solid #b8cadc;text-align:center}
+.tally td{height:5mm;border:.6pt solid #c9d8e6;text-align:center;padding:0 1mm;min-width:12mm;color:var(--lsg);font-weight:bold}
+.tally td.rz{color:#6c8398;font-weight:normal;min-width:8mm;background:#f7fafd}
+.tally tr.summe td{border-top:1.4pt solid #435b73;height:6.5mm;background:#fff8e6}
+.rechen{width:100%;border-collapse:separate;border-spacing:0;border:1pt solid #bfd0df;border-radius:2mm;overflow:hidden;font-size:10.5pt}
+.rechen td{padding:1.6mm 2.5mm;border-bottom:.7pt solid #d5e0e9;height:9mm}
+.rechen tr:last-child td{border-bottom:0}
+.rechen td:first-child{color:#214d76;font-weight:bold;width:46%;background:#f5f9fd}
+.rechen td:last-child{white-space:nowrap}
+.fertig{margin-top:auto;border-top:1pt solid var(--linie);padding-top:2.5mm;font-size:10.5pt;color:#245d9a}
+.fertig b{color:#173b62}
+.zeilen i{display:block;height:8mm;border-bottom:.8pt solid #8194a6}
+.formel{display:inline-block;border:1.6pt solid #173b62;border-radius:2.5mm;background:#d6e6f6;padding:2mm 7mm;font:700 17pt Arial;color:#173b62;margin:1mm 0}
+.kette{font-size:12pt;line-height:1.95;margin:0;white-space:nowrap;flex:0 0 auto}
+.kette span.c{display:inline-block;width:18mm;color:#526a82}
+.bsp{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.bsp .box h3{margin:0 0 1mm;font:700 11pt Arial;color:#173b62}
+.bsp .box p{margin:.6mm 0;font-size:11pt;line-height:1.75}
+.lsg-tab{width:100%;border-collapse:collapse;font-size:10.5pt;margin-top:2mm}
+.lsg-tab th,.lsg-tab td{border:.7pt solid #c9d8e6;padding:1.6mm 2mm;text-align:center}
+.lsg-tab th{background:#eaf3fb;color:#214d76;font:700 9.5pt Arial}
+.knopf{position:fixed;right:16px;top:16px;font:700 15px Verdana,Arial;cursor:pointer;color:#fff;background:#2f6fb5;border:2px solid #172c43;border-radius:12px;padding:10px 16px;z-index:5}
+svg{display:block}
+.pk-bilder{display:flex;justify-content:space-around;align-items:flex-end;gap:6mm;margin:2mm 0 1mm}
+.pk-bilder figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2mm}
+.pk-bilder figcaption{font-size:11pt;text-align:center}.pk-bilder figcaption span{font-size:9.5pt;color:#526a82}
+.tks{display:flex;flex-direction:column;gap:0;margin-top:4mm}
+.tk{border:1.2pt dashed #6c8398;padding:6mm 8mm;height:72mm;display:flex;flex-direction:column}
+.tk+.tk{border-top:0}
+.tk-kopf{font:700 17pt Arial;color:#173b62;margin-bottom:3mm}
+.tk p{font-size:14pt;line-height:1.5;margin:0;flex:1}
+.tk-fuss{font-size:9pt;color:#7c8fa3}
+@media print{body{background:#fff}.seite{margin:0;box-shadow:none;break-after:page}.seite:last-child{break-after:auto}.knopf{display:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body class=""><button class="knopf" onclick="window.print()">Als PDF herunterladen</button><section class="seite">
+<div class="titel"><p class="kicker">Kreisfläche · Tippkarten zum Ausschneiden</p><h1>Tippkarten</h1><p class="unter">Einmal drucken, an den Linien schneiden, aufs Pult legen. Gruppen holen sich nur den Tipp, den sie brauchen.</p></div>
+<div class="tks"><div class="tk"><div class="tk-kopf">Tipp 1: Kästchen zählen</div><p>Zählt bei beiden Pizzen alle Kästchen, die <b>mindestens zur Hälfte</b> Pizza sind. Macht bei jedem gezählten Kästchen einen kleinen Punkt, dann zählt ihr nichts doppelt.</p><div class="tk-fuss">Wer hat mehr Pizza? · Kreisfläche</div></div><div class="tk"><div class="tk-kopf">Tipp 2: Schneller zählen</div><p>Zieht durch die Mitte ein Kreuz. Jetzt habt ihr vier gleiche Viertel. Zählt nur <b>ein Viertel</b> und rechnet mal 4.</p><div class="tk-fuss">Wer hat mehr Pizza? · Kreisfläche</div></div><div class="tk"><div class="tk-kopf">Tipp 3: Nicht vergessen</div><p>Tim hat <b>zwei</b> kleine Pizzen. Was ihr bei der kleinen herausbekommt, müsst ihr <b>verdoppeln</b>. Dann vergleicht ihr mit Leas Pizza.</p><div class="tk-fuss">Wer hat mehr Pizza? · Kreisfläche</div></div></div>
+</section></body></html>
