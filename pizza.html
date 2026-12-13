@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizza-Werkstatt: Kreisfläche</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icons/v1/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/v1/apple-touch-icon.png">
+<style>
+:root{--ink:#1b2a41;--muted:#5a6a80;--blau:#2f7fd6;--dunkel:#1d4f9a;--hell:#e3effc;--kor:#e8553d}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8fe;color:var(--ink);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+h1{font-family:"Arial Black",Arial,sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:6px 0 6px}
+.chip{display:inline-block;font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--dunkel);color:var(--dunkel);border-radius:999px;padding:3px 12px;background:#fff}
+.lead{color:var(--muted);margin:0 0 16px}
+.karte{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:18px 18px 20px;margin:0 0 20px}
+.karte h2{font-family:"Arial Black",Arial;font-size:23px;margin:0 0 6px}
+.werk svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.steuer{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:10px 0 4px}
+.steuer label{font-weight:bold}
+.steuer input[type=range]{flex:1;min-width:180px;height:44px;accent-color:var(--dunkel)}
+.anz{font-family:"Arial Black",Arial;font-size:22px;min-width:120px}
+.knopf{font:inherit;font-weight:bold;font-size:18px;cursor:pointer;color:#fff;background:var(--blau);border:2px solid var(--ink);border-radius:14px;padding:10px 20px;min-height:52px;box-shadow:3px 3px 0 var(--ink)}
+.knopf.w{background:#fff;color:var(--ink)}
+.knopf:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mess{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mess div{border:2px solid var(--ink);border-radius:14px;background:var(--hell);padding:8px 12px}
+.mess small{display:block;color:var(--muted);font-size:14px}.mess b{font-family:"Arial Black",Arial;font-size:22px}
+.mess .pi b{color:var(--kor)}
+.erkl{margin:12px 0 0;font-size:16px}
+.blatt{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.blatt .karte{margin:0}
+.blatt p{margin:4px 0 12px;color:var(--muted);font-size:15px}
+.reihe{display:flex;gap:10px;flex-wrap:wrap}
+select{font:inherit;font-weight:bold;font-size:17px;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;min-height:50px;background:#fff}
+a.lnk{font-weight:bold;color:var(--dunkel)}
+.foot{color:var(--muted);font-size:13px;margin-top:20px}
+@media(max-width:700px){.blatt,.mess{grid-template-columns:1fr}}
+/* nur Animation (in der Präsentation) */
+body.nur{background:transparent;overflow:hidden}
+body.nur .wrap{max-width:none;padding:0}
+body.nur .karte{border:0;background:transparent;padding:0;margin:0}
+body.nur .kopf,body.nur .blatt,body.nur .foot,body.nur .werk h2,body.nur .werk .intro{display:none}
+body.nur .werk svg{height:calc(100vh - 175px);width:100%}
+body.nur .steuer{margin:2px 0 0}body.nur .mess{margin-top:8px}
+
+.on-btn{font:inherit;font-weight:bold;font-size:16px;cursor:pointer;color:#fff;background:#7719aa;border:2px solid #fff;border-radius:12px;padding:10px 16px;min-height:48px;display:inline-flex;align-items:center;gap:8px}
+.on-btn svg{width:22px;height:22px;flex:none}
+.on-btn.dunkel{border-color:#1d2b24}
+dialog.on-dlg{border:2px solid #1d2b24;border-radius:20px;padding:0;max-width:min(520px,94vw);width:100%;background:#fff;color:#1d2b24;font-family:Verdana,Arial,sans-serif}
+dialog.on-dlg::backdrop{background:rgba(29,43,36,.55)}
+.on-kopf{background:#7719aa;color:#fff;padding:14px 18px;font-family:"Arial Black",Arial,sans-serif;font-size:20px;display:flex;gap:10px;align-items:center}
+.on-kopf svg{width:30px;height:30px}
+.on-in{padding:14px 18px 18px;font-size:16px;line-height:1.5}
+.on-in ol{margin:6px 0 12px;padding-left:22px}.on-in li{margin:4px 0}
+.on-wichtig{background:#f3e8fb;border:2px solid #7719aa;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:16px}
+.on-wichtig b{color:#5a0f86}
+.on-reihe{display:flex;gap:10px;flex-wrap:wrap}
+.on-reihe button{font:inherit;font-weight:bold;font-size:16px;cursor:pointer;border:2px solid #1d2b24;border-radius:12px;padding:10px 16px;min-height:50px;background:#fff;color:#1d2b24}
+.on-reihe button.go{background:#7719aa;border-color:#7719aa;color:#fff;flex:1}
+.on-warte{display:flex;gap:12px;align-items:center;font-weight:bold}
+.on-spin{width:26px;height:26px;border:4px solid #e3d2ef;border-top-color:#7719aa;border-radius:50%;animation:onspin .8s linear infinite}
+@keyframes onspin{to{transform:rotate(360deg)}}
+@media print{.on-btn,dialog.on-dlg{display:none!important}}
+
+</style></head>
+<body>
+<div class="wrap">
+<header class="kopf"><span class="chip">Mathe 8 · Kreisfläche</span><h1>Pizza-Werkstatt</h1>
+<p class="lead">Schneide die Pizza in Stücke und lege sie um. Was für eine Form entsteht? Wie lang und wie hoch ist sie?</p></header>
+
+<section class="karte werk">
+<h2>Kreis umlegen</h2><p class="intro lead">Schieberegler: mehr Stücke. Knopf: umlegen und zurück.</p>
+<svg id="sv" viewBox="0 0 640 250" role="img" aria-label="Pizza, die in Stücke geschnitten und zu einem Streifen umgelegt wird">
+<g id="stuecke"></g>
+<g id="mass" opacity="0" style="transition:opacity .4s">
+ <path id="mR" stroke="#1d4f9a" stroke-width="4" fill="none"/><text id="tR" font-family="Arial" font-weight="bold" font-size="20" fill="#1d4f9a" text-anchor="end">r</text>
+ <path id="mU" stroke="#e8553d" stroke-width="4" fill="none"/><text id="tU" font-family="Arial" font-weight="bold" font-size="17" fill="#e8553d" text-anchor="middle">halber Umfang = r · π</text>
+</g>
+<g id="radius"><path id="rL" stroke="#1d4f9a" stroke-width="4"/><text id="rT" font-family="Arial" font-weight="bold" font-size="20" fill="#1d4f9a">r</text></g>
+</svg>
+<div class="steuer">
+<label for="anz">Stücke</label><input type="range" id="anz" min="1" max="8" step="1" value="1" aria-label="Anzahl der Stücke">
+<span class="anz" id="anzT">8 Stücke</span>
+<button class="knopf" type="button" id="los">Umlegen</button>
+</div>
+<div class="mess"><div><small>Höhe des Streifens</small><b id="mH">r</b></div><div><small>Länge des Streifens</small><b id="mL">3,06 · r</b></div><div class="pi"><small>Fläche ≈ Länge · Höhe</small><b id="mA">3,06 · r²</b></div></div>
+<p class="erkl" id="erkl">Je mehr Stücke, desto mehr sieht der Streifen aus wie ein Rechteck.</p>
+</section>
+
+<div class="blatt">
+<section class="karte"><h2>Hefteintrag</h2><p>Leeres Blatt zum Ausfüllen in OneNote. Lücken mit dem Stift füllen.</p>
+<div class="reihe"><button class="on-btn dunkel" type="button" data-pdf="material/hefteintrag-leer.pdf" data-name="Hefteintrag Kreisflaeche"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="20" height="24" rx="3" fill="#fff"/><path d="M7 22V10h2.4l4.6 7.6V10H16v12h-2.3L9 14.3V22z" fill="#7719aa"/><rect x="20" y="7" width="10" height="18" rx="2" fill="#fff" opacity=".7"/></svg> In OneNote einfügen</button>
+<a class="lnk" href="material/hefteintrag-leer.pdf" target="_blank" rel="noopener">PDF ansehen</a></div></section>
+<section class="karte"><h2>Forscherblatt</h2><p>Falls du am iPad statt auf Papier zählst. Nimm den Buchstaben deiner Gruppe.</p>
+<div class="reihe"><select id="fbWahl" aria-label="Forscherblatt wählen"><option value="a">Blatt A (r = 4 cm)</option><option value="b">Blatt B (r = 5 cm)</option><option value="c">Blatt C (r = 6 cm)</option><option value="d">Blatt D (r = 7 cm)</option></select>
+<button class="on-btn dunkel" type="button" id="fbOn"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="20" height="24" rx="3" fill="#fff"/><path d="M7 22V10h2.4l4.6 7.6V10H16v12h-2.3L9 14.3V22z" fill="#7719aa"/><rect x="20" y="7" width="10" height="18" rx="2" fill="#fff" opacity=".7"/></svg> In OneNote einfügen</button></div></section>
+</div>
+<p class="foot">Pizza-Werkstatt zur Stunde Kreisfläche, Mathe 8. Die Seite speichert nichts.</p>
+</div>
+<dialog class="on-dlg" id="onDlg" aria-labelledby="onTitel">
+<div class="on-kopf"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="20" height="24" rx="3" fill="#fff"/><path d="M7 22V10h2.4l4.6 7.6V10H16v12h-2.3L9 14.3V22z" fill="#7719aa"/><rect x="20" y="7" width="10" height="18" rx="2" fill="#fff" opacity=".7"/></svg><span id="onTitel">In OneNote einfügen</span></div>
+<div class="on-in">
+<div id="onWarte" class="on-warte"><div class="on-spin"></div>PDF wird geladen …</div>
+<div id="onFertig" hidden>
+<ol>
+<li>Tippe auf <b>An OneNote senden</b>.</li>
+<li>Wähle im Teilen-Menü <b>OneNote</b>. Siehst du es nicht, wische die App-Reihe nach links und tippe auf <b>Mehr</b>.</li>
+<li>Wähle dein <b>Merkheft</b> und den richtigen <b>Abschnitt</b>.</li>
+</ol>
+<div class="on-wichtig"><b>Wichtig:</b> Fragt OneNote, wie die Datei eingefügt werden soll, wähle <b>„Ausdruck einfügen“</b>, nicht „Anlage“. Nur dann siehst du das Blatt direkt auf deiner Seite und kannst darauf schreiben.</div>
+<div class="on-reihe"><button type="button" class="go" id="onSenden">An OneNote senden</button><button type="button" id="onZu">Schließen</button></div>
+<p style="font-size:13px;color:#5b6c63;margin:12px 0 0">Klappt das Senden nicht? <button type="button" id="onLaden" style="font:inherit;font-size:13px;font-weight:bold;background:none;border:0;padding:0;color:#5a0f86;text-decoration:underline;cursor:pointer">PDF speichern</button>, dann in OneNote auf <b>Einfügen</b>, <b>Datei</b> und <b>Ausdruck einfügen</b>.</p>
+</div>
+<div id="onFehler" hidden><p style="margin:0 0 12px">Das PDF konnte nicht erstellt werden. Öffne <b>PDF ansehen</b>, speichere es und füge es in OneNote mit <b>Einfügen</b>, <b>Datei</b>, <b>Ausdruck einfügen</b> ein.</p><div class="on-reihe"><button type="button" id="onZu2">Schließen</button></div></div>
+</div></dialog>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg',R=100,CX=115,CY=118,X0=262,YB=178;
+const STUFEN=[4,8,12,16,24,32,48,64];
+const sv=document.getElementById('sv'),g=document.getElementById('stuecke'),anz=document.getElementById('anz'),los=document.getElementById('los');
+if(new URLSearchParams(location.search).get('nur')==='animation')document.body.classList.add('nur');
+let n=8,t=0,ziel=0,lauf=null,pfade=[];
+function f(x){return Math.round(x*100)/100;}
+function de(x,s){return x.toFixed(s).replace('.',',');}
+function sektor(th){const a=th/2;return 'M0 0L'+f(R*Math.cos(-a))+' '+f(R*Math.sin(-a))+'A'+R+' '+R+' 0 0 1 '+f(R*Math.cos(a))+' '+f(R*Math.sin(a))+'Z';}
+function lagen(){const th=2*Math.PI/n,c=2*R*Math.sin(th/2),h=R*Math.cos(th/2),out=[];
+  for(let k=0;k<n;k++){const phi=(k+.5)*th,oben=phi>Math.PI;let z;
+    if(oben){const i=Math.round((phi-Math.PI)/th-.5);z=[X0+c/2+i*c,YB,-90];}else{const i=Math.round((Math.PI-phi)/th-.5);z=[X0+c+i*c,YB-h,90];}
+    out.push({start:[CX,CY,phi*180/Math.PI],ziel:z,oben,i:oben?Math.round((phi-Math.PI)/th-.5):Math.round((Math.PI-phi)/th-.5)});}
+  return {out,c,h};}
+let L;
+function aufbauen(){g.innerHTML='';pfade=[];L=lagen();const d=sektor(2*Math.PI/n);
+  L.out.forEach(s=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill',s.oben?'#d6e6f6':'#f7dcc0');p.setAttribute('stroke','#172c43');p.setAttribute('stroke-width',n>32?'.8':'1.4');p.setAttribute('stroke-linejoin','round');g.appendChild(p);pfade.push(p);});
+  const krust=document.createElementNS(NS,'circle');krust.setAttribute('id','krust');krust.setAttribute('cx',CX);krust.setAttribute('cy',CY);krust.setAttribute('r',R);krust.setAttribute('fill','none');krust.setAttribute('stroke','#c0392b');krust.setAttribute('stroke-width','3');g.insertBefore(krust,g.firstChild);
+  messen();malen();}
+function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+function malen(){const m=L.out.length;
+  L.out.forEach((s,k)=>{const verz=(s.oben?s.i*2:s.i*2+1)/(2*m/2)*.35,lt=ease(Math.max(0,Math.min(1,(t-verz)/(.65))));
+    const x=s.start[0]+(s.ziel[0]-s.start[0])*lt,y=s.start[1]+(s.ziel[1]-s.start[1])*lt;
+    let a0=s.start[2],a1=s.ziel[2];if(s.oben){a1=270;}else{a1=90;}
+    const a=a0+(a1-a0)*lt;pfade[k].setAttribute('transform','translate('+f(x)+' '+f(y)+') rotate('+f(a)+')');});
+  const kr=document.getElementById('krust');kr.setAttribute('stroke',t>0?'#9fb2c8':'#c0392b');kr.setAttribute('stroke-dasharray',t>0?'7 6':'none');kr.setAttribute('stroke-width',t>0?'2':'3');
+  document.getElementById('radius').style.opacity=t>0.02?0:1;
+  document.getElementById('mass').setAttribute('opacity',t>=1?1:0);}
+function messen(){const c=L.c,h=L.h,laenge=n/2*c;
+  document.getElementById('mR').setAttribute('d','M'+(X0-10)+' '+YB+'V'+f(YB-h));
+  const tR=document.getElementById('tR');tR.setAttribute('x',X0-16);tR.setAttribute('y',f(YB-h/2+7));
+  const u0=X0+c/2,u1=u0+laenge;document.getElementById('mU').setAttribute('d','M'+f(u0)+' '+(YB+30)+'H'+f(u1)+'M'+f(u0)+' '+(YB+22)+'v16M'+f(u1)+' '+(YB+22)+'v16');
+  const tU=document.getElementById('tU');tU.setAttribute('x',f((u0+u1)/2));tU.setAttribute('y',YB+56);
+  const fak=laenge/R;document.getElementById('mH').textContent='≈ r';
+  document.getElementById('mL').textContent=de(fak,3)+' · r';document.getElementById('mA').textContent=de(fak,3)+' · r²';
+  document.getElementById('anzT').textContent=n+' Stücke';
+  document.getElementById('erkl').innerHTML=n>=48?'Fast ein Rechteck: Höhe r, Länge r · π. Also <b>A = r · π · r = r² · π</b>.':'Je mehr Stücke, desto mehr sieht der Streifen aus wie ein Rechteck. Die Länge nähert sich <b>3,14 · r</b>.';}
+function rL(){const a=-0.45,l=document.getElementById('rL');l.setAttribute('d','M'+CX+' '+CY+'L'+f(CX+R*Math.cos(a))+' '+f(CY+R*Math.sin(a)));const rt=document.getElementById('rT');rt.setAttribute('x',CX+42);rt.setAttribute('y',CY-28);}
+function animiere(){if(lauf)cancelAnimationFrame(lauf);let alt=performance.now();
+  const schritt=now=>{const dt=(now-alt)/1600;alt=now;t=ziel>t?Math.min(ziel,t+dt):Math.max(ziel,t-dt);malen();if(t!==ziel)lauf=requestAnimationFrame(schritt);else lauf=null;};lauf=requestAnimationFrame(schritt);}
+los.addEventListener('click',()=>{ziel=ziel>0?0:1;los.textContent=ziel?'Zurück zum Kreis':'Umlegen';animiere();});
+anz.addEventListener('input',()=>{n=STUFEN[+anz.value];aufbauen();});
+const Q=new URLSearchParams(location.search),qs=STUFEN.indexOf(+Q.get('stuecke'));
+if(qs>=0){anz.value=qs;n=STUFEN[qs];}
+rL();aufbauen();
+if(Q.get('umgelegt')==='1'){t=ziel=1;los.textContent='Zurück zum Kreis';malen();}
+// OneNote: fertige PDF holen, dann Teilen-Menü (zwei Schritte wegen iOS)
+let datei=null;
+function $(id){return document.getElementById(id);}
+function zustand(z){$('onWarte').hidden=z!=='warte';$('onFertig').hidden=z!=='fertig';$('onFehler').hidden=z!=='fehler';}
+function auf(){const d=$('onDlg');if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');}
+function zu(){const d=$('onDlg');if(d.close)d.close();else d.removeAttribute('open');}
+function laden(){if(!datei)return;const a=document.createElement('a');a.href=URL.createObjectURL(datei);a.download=datei.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);}
+function holen(url,name){datei=null;zustand('warte');auf();
+  fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob();}).then(b=>{
+    datei=new File([b],name+'.pdf',{type:'application/pdf'});
+    const teilbar=!!(navigator.canShare&&navigator.canShare({files:[datei]}));
+    $('onSenden').textContent=teilbar?'An OneNote senden':'PDF herunterladen';$('onSenden').dataset.modus=teilbar?'teilen':'laden';zustand('fertig');
+  }).catch(e=>{console.error(e);zustand('fehler');});}
+document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>holen(b.dataset.pdf,b.dataset.name)));
+$('fbOn').addEventListener('click',()=>{const v=$('fbWahl').value;holen('material/forscherblatt-'+v+'.pdf','Forscherblatt Kreisflaeche '+v.toUpperCase());});
+$('onSenden').addEventListener('click',function(){if(!datei)return;if(this.dataset.modus!=='teilen'){laden();return;}
+  navigator.share({files:[datei],title:datei.name}).catch(e=>{if(e&&e.name==='AbortError')return;laden();});});
+$('onLaden').addEventListener('click',laden);$('onZu').addEventListener('click',zu);$('onZu2').addEventListener('click',zu);
+})();
+</script>
+</body></html>

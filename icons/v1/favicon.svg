@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#2f7fd6"/>
+<circle cx="256" cy="256" r="178" fill="#e2a95b" stroke="#1b2a41" stroke-width="14"/>
+<circle cx="256" cy="256" r="150" fill="#d9472b"/><circle cx="256" cy="256" r="138" fill="#f6d77a"/>
+<path d="M256 256 L256 78 A178 178 0 0 1 410 167 Z" fill="#fff" stroke="#1b2a41" stroke-width="14" stroke-linejoin="round"/>
+<circle cx="200" cy="230" r="24" fill="#c0392b"/><circle cx="290" cy="320" r="24" fill="#c0392b"/><circle cx="190" cy="330" r="22" fill="#c0392b"/>
+<text x="318" y="232" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="96" fill="#1b2a41">π</text>
+</svg>

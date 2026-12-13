@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hefteintrag Kreisfläche Lösung</title><meta name="robots" content="noindex, nofollow"><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--fach:#2f6fb5;--tinte:#172c43;--linie:#c8d6e4;--hell:#f1f7fc;--warm:#fff5df;--lsg:#1f4fa3}
+html,body{margin:0;padding:0}
+body{background:#e9eef3;color:var(--tinte);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:11.5pt;line-height:1.35}
+.seite{width:210mm;height:297mm;margin:8mm auto;background:#fff;padding:10mm 12mm 9mm;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.kopf{display:flex;align-items:center;gap:6mm;border-bottom:1pt solid var(--linie);padding-bottom:2mm;color:#425a73;font-size:10.5pt}
+.kopf .name{flex:1.6}.kopf .datum{flex:1}
+.kopf .fach{padding:1.2mm 3mm;border-radius:6mm;background:#e8f2fc;color:#245d9a;font:700 10.5pt Arial,sans-serif;white-space:nowrap}
+.titel{padding:3.5mm 0 2mm}
+.kicker{margin:0;color:var(--fach);font:700 8.5pt Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:.6mm 0 0;color:#173b62;font-family:"Arial Black",Arial,sans-serif;font-size:20pt;line-height:1.1}
+.unter{margin:1mm 0 0;color:#526a82;font-size:10.5pt}
+.aufg{border-top:1pt solid var(--linie);padding:2.5mm 0 2.5mm;break-inside:avoid}
+.anw{display:flex;gap:2.5mm;align-items:flex-start}
+.nr{flex:0 0 7mm;height:7mm;border-radius:50%;background:#e4f0fb;color:#205b91;font:700 12pt Arial;display:flex;align-items:center;justify-content:center}
+.anw b{color:#173b62}
+.inhalt{margin:2mm 0 0 9.5mm}
+.blank{display:inline-block;min-width:14mm;border-bottom:.8pt solid #435b73;height:5.5mm;vertical-align:bottom;text-align:center;color:var(--lsg);font-weight:bold}
+.blank.w{min-width:22mm}.blank.s{min-width:9mm}
+.lsg .blank{border-bottom-color:#9fb6d0}
+.hinweis{color:#7e4a12;font-size:10pt;margin:1.5mm 0 0}
+.box{border:1pt solid #c7d9ea;border-radius:3mm;background:var(--hell);padding:2.5mm 3.5mm}
+.merk{border-left:3pt solid #e6a63b;background:var(--warm);padding:2mm 3mm;font-size:10.5pt;border-radius:0 2mm 2mm 0}
+.merk b{color:#754509}
+.zweispalt{display:flex;gap:5mm;align-items:flex-start}
+.zaehl{display:flex;gap:5mm;align-items:flex-start}
+.tally{border-collapse:collapse;font-size:8.5pt}
+.tally th{font:700 8pt Arial;color:#214d76;background:#eaf3fb;padding:0 1.5mm;height:6mm;border:.6pt solid #b8cadc;text-align:center}
+.tally td{height:5mm;border:.6pt solid #c9d8e6;text-align:center;padding:0 1mm;min-width:12mm;color:var(--lsg);font-weight:bold}
+.tally td.rz{color:#6c8398;font-weight:normal;min-width:8mm;background:#f7fafd}
+.tally tr.summe td{border-top:1.4pt solid #435b73;height:6.5mm;background:#fff8e6}
+.rechen{width:100%;border-collapse:separate;border-spacing:0;border:1pt solid #bfd0df;border-radius:2mm;overflow:hidden;font-size:10.5pt}
+.rechen td{padding:1.6mm 2.5mm;border-bottom:.7pt solid #d5e0e9;height:9mm}
+.rechen tr:last-child td{border-bottom:0}
+.rechen td:first-child{color:#214d76;font-weight:bold;width:46%;background:#f5f9fd}
+.rechen td:last-child{white-space:nowrap}
+.fertig{margin-top:auto;border-top:1pt solid var(--linie);padding-top:2.5mm;font-size:10.5pt;color:#245d9a}
+.fertig b{color:#173b62}
+.zeilen i{display:block;height:8mm;border-bottom:.8pt solid #8194a6}
+.formel{display:inline-block;border:1.6pt solid #173b62;border-radius:2.5mm;background:#d6e6f6;padding:2mm 7mm;font:700 17pt Arial;color:#173b62;margin:1mm 0}
+.kette{font-size:12pt;line-height:1.95;margin:0;white-space:nowrap;flex:0 0 auto}
+.kette span.c{display:inline-block;width:18mm;color:#526a82}
+.bsp{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.bsp .box h3{margin:0 0 1mm;font:700 11pt Arial;color:#173b62}
+.bsp .box p{margin:.6mm 0;font-size:11pt;line-height:1.75}
+.lsg-tab{width:100%;border-collapse:collapse;font-size:10.5pt;margin-top:2mm}
+.lsg-tab th,.lsg-tab td{border:.7pt solid #c9d8e6;padding:1.6mm 2mm;text-align:center}
+.lsg-tab th{background:#eaf3fb;color:#214d76;font:700 9.5pt Arial}
+.knopf{position:fixed;right:16px;top:16px;font:700 15px Verdana,Arial;cursor:pointer;color:#fff;background:#2f6fb5;border:2px solid #172c43;border-radius:12px;padding:10px 16px;z-index:5}
+svg{display:block}
+@media print{body{background:#fff}.seite{margin:0;box-shadow:none;break-after:page}.seite:last-child{break-after:auto}.knopf{display:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body class="lsg"><button class="knopf" onclick="window.print()">Als PDF herunterladen</button><section class="seite">
+<header class="kopf"><div class="name">Name: __________________________</div><div class="datum">Datum: ______________</div><div class="fach">MATHE 8</div></header><div class="titel"><p class="kicker">Hefteintrag · Kreis</p><h1>Der Flächeninhalt des Kreises</h1><p class="unter">Wir haben gezählt, umgelegt und die Formel selbst gefunden.</p></div>
+<div class="aufg"><div class="anw"><span class="nr">1</span><span><b>Entdeckt:</b> In jeden Kreis passen etwas mehr als <span class="blank s">3</span> Radiusquadrate (r · r).
+Genau sind es <span class="blank s">π</span> ≈ <span class="blank ">3,14</span> Radiusquadrate.</span></div></div>
+<div class="aufg"><div class="anw"><span class="nr">2</span><span><b>Warum genau π?</b> Wir schneiden den Kreis wie eine Pizza in viele Stücke und legen sie abwechselnd nebeneinander.
+Es entsteht fast ein <span class="blank w">Rechteck</span>.</span></div>
+<div class="inhalt zweispalt"><svg xmlns="http://www.w3.org/2000/svg" width="113.11mm" height="38mm" viewBox="0 0 113.11 38" role="img" aria-label="Kreis in 8 Stücke geschnitten und zu einem Streifen umgelegt"><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(19 19) rotate(22.5)" fill="#f7dcc0" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(19 19) rotate(67.5)" fill="#f7dcc0" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(19 19) rotate(112.5)" fill="#f7dcc0" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(19 19) rotate(157.5)" fill="#f7dcc0" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(19 19) rotate(202.5)" fill="#d6e6f6" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(19 19) rotate(247.5)" fill="#d6e6f6" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(19 19) rotate(292.5)" fill="#d6e6f6" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(19 19) rotate(337.5)" fill="#d6e6f6" stroke="#172c43" stroke-width="0.19"/><circle cx="19" cy="19" r="16" fill="none" stroke="#c0392b" stroke-width="0.48"/><path d="M19 19L33.74 12.77" stroke="#173b62" stroke-width="0.56"/><text x="27" y="14.2" font-size="2.72" font-family="Arial" font-weight="bold" fill="#173b62">r</text><path d="M39 19h10m-3 -2.4l3 2.4l-3 2.4" fill="none" stroke="#172c43" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(101.98 4.86) rotate(90)" fill="#f7dcc0" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(89.74 4.86) rotate(90)" fill="#f7dcc0" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(77.49 4.86) rotate(90)" fill="#f7dcc0" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(65.25 4.86) rotate(90)" fill="#f7dcc0" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(59.12 19.64) rotate(-90)" fill="#d6e6f6" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(71.37 19.64) rotate(-90)" fill="#d6e6f6" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(83.61 19.64) rotate(-90)" fill="#d6e6f6" stroke="#172c43" stroke-width="0.19"/><path d="M0 0L14.78 -6.12A16 16 0 0 1 14.78 6.12Z" transform="translate(95.86 19.64) rotate(-90)" fill="#d6e6f6" stroke="#172c43" stroke-width="0.19"/><path d="M50.5 19.64V4.86" stroke="#173b62" stroke-width="0.48"/><text x="49.4" y="13.05" font-size="2.4" text-anchor="end" font-family="Arial" font-weight="bold" fill="#173b62">r</text><path d="M59.12 22.84H108.11" stroke="#c0392b" stroke-width="0.4"/><text x="83.61" y="25.6" font-size="2.4" text-anchor="middle" font-family="Arial" font-weight="bold" fill="#c0392b">halber Umfang</text></svg>
+<p class="kette">A = Länge · Breite<br>
+A = <span class="blank w">U : 2</span> · <span class="blank s">r</span><br>
+A = 2 · r · π : 2 · r<br>
+A = <span class="blank w">r · r</span> · π<br>
+A = <span class="blank s">r²</span> · π</p></div>
+<p class="hinweis inhalt">Die Höhe des Rechtecks ist der Radius r. Die Länge ist der halbe Umfang, denn oben und unten liegt je eine Hälfte des Kreisrands. Je mehr Stücke, desto gerader wird das Rechteck.</p></div>
+<div class="aufg" style="text-align:center"><span class="formel">A = r² · π</span>
+<div class="merk" style="text-align:left;margin-top:1.5mm"><b>Merke:</b> Erst den Radius quadrieren, dann mal π. Ist der Durchmesser gegeben, rechne zuerst <b>r = d : 2</b>.</div></div>
+<div class="aufg"><div class="bsp">
+<div class="box"><h3>Beispiel 1: Pizza, d = 30 cm</h3>
+<p>r = 30 cm : 2 = <span class="blank w">15 cm</span></p>
+<p>A = <span class="blank s">15²</span> · 3,14</p>
+<p>A = <span class="blank s">225</span> cm² · 3,14</p>
+<p>A = <span class="blank w">706,5 cm²</span></p></div>
+<div class="box"><h3>Beispiel 2: rückwärts mit der Wurzel</h3>
+<p>Ein Kreis hat 50,24 cm². Wie groß ist r?</p>
+<p>r² = A : π = 50,24 : 3,14 = <span class="blank s">16</span></p>
+<p>r = √<span class="blank s">16</span> = <span class="blank w">4 cm</span></p>
+<p style="font-size:10pt;color:#526a82;line-height:1.35">Rückwärts: erst durch π teilen, dann die Wurzel ziehen.</p></div>
+</div></div>
+<div class="aufg"><div class="anw"><span class="nr">!</span><span><b>Fehlerfallen</b></span></div>
+<div class="inhalt" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;font-size:10pt">
+<div class="box">r² heißt <b>r · r</b>, nicht r · 2.<br>5² = <span class="blank s">25</span></div>
+<div class="box">Durchmesser gegeben? Erst <b>halbieren</b>.<br>d = 8 cm → r = <span class="blank ">4 cm</span></div>
+<div class="box">Fläche hat immer eine <b>Flächeneinheit</b>: <span class="blank s">cm²</span>, m², dm²</div></div></div>
+<div class="fertig"><b>Vergleich:</b> Umfang U = 2 · r · π (eine Länge, cm) &nbsp;·&nbsp; Fläche A = r² · π (eine Fläche, cm²). Rechnen mit π ≈ 3,14.</div>
+</section></body></html>
